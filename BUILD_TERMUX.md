@@ -29,18 +29,18 @@ These instructions were included in the original archive. This build method has 
    echo "org.gradle.jvmargs=-Xmx1g" >> ~/.gradle/gradle.properties
    ```
 
-4. Build the APK:
+4. Configure the signing environment variables listed in [README.md](README.md#build-locally), then build the release APK:
 
    ```sh
    termux-setup-storage
    cd ~/PasswordAlarm
    echo "sdk.dir=$HOME/android-sdk" > local.properties
    chmod +x gradlew
-   ./gradlew assembleDebug --no-daemon
+   ./gradlew assembleRelease --no-daemon
    ```
 
 5. Copy the APK to Downloads:
 
    ```sh
-   cp app/build/outputs/apk/debug/app-debug.apk ~/storage/downloads/PasswordAlarm.apk
+   cp app/build/outputs/apk/release/app-release.apk ~/storage/downloads/PasswordAlarm.apk
    ```

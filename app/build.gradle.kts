@@ -12,6 +12,25 @@ android {
         versionCode = 1
         versionName = "1.0"
     }
+    val signingStorePath = System.getenv("ANDROID_KEYSTORE_PATH")
+    if (!signingStorePath.isNullOrBlank()) {
+        signingConfigs {
+            create("release") {
+                storeFile = file(signingStorePath)
+                storePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("ANDROID_KEY_ALIAS")
+                keyPassword = System.getenv("ANDROID_KEY_PASSWORD")
+            }
+        }
+    }
+    buildTypes {
+        getByName("release") {
+            isDebuggable = false
+            if (!signingStorePath.isNullOrBlank()) {
+                signingConfig = signingConfigs.getByName("release")
+            }
+        }
+    }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17

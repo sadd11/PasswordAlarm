@@ -3,7 +3,6 @@ name: Build Android APK
 on:
   push:
     branches: [main]
-  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -35,14 +34,32 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Build debug APK and run lint
-        run: ./gradlew assembleDebug lintDebug --no-daemon --console=plain
+      - name: Restore release signing key
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          test -n "$ANDROID_KEYSTORE_BASE64"
+          umask 077
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/PasswordAlarm-release.jks"
+
+      - name: Build signed release APK and run lint
+        env:
+          ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/PasswordAlarm-release.jks
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: ./gradlew assembleRelease lintRelease --no-daemon --console=plain
+
+      - name: Verify release APK
+        run: |
+          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --verbose app/build/outputs/apk/release/app-release.apk
+          test "$(apkanalyzer manifest debuggable app/build/outputs/apk/release/app-release.apk)" = "false"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: PasswordAlarm-debug
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: PasswordAlarm-release
+          path: app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 30
 
@@ -51,6 +68,10 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: lint-reports
-          path: app/build/reports/lint-results-debug.*
+          path: app/build/reports/lint-results-release.*
           if-no-files-found: ignore
           retention-days: 30
+
+      - name: Remove temporary signing key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/PasswordAlarm-release.jks"

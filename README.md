@@ -4,9 +4,11 @@ An Android app that sounds an alarm after an incorrect lock screen password atte
 
 ## Download an APK from GitHub Actions
 
-The build runs on GitHub on pushes to `main`, on pull requests, and manually through **Actions > Build Android APK > Run workflow**. The workflow builds a debug APK and runs Android Lint.
+The build runs on GitHub on pushes to `main` and manually through **Actions > Build Android APK > Run workflow**. The workflow builds a signed release APK, runs Android Lint, verifies the APK signature, and checks that debugging is disabled.
 
-Open [Actions](https://github.com/sadd11/PasswordAlarm/actions), select a successful **Build Android APK** run, and download the **PasswordAlarm-debug** artifact at the bottom of the page. Extract the ZIP to get `app-debug.apk`. Lint reports are available in the separate **lint-reports** artifact. Artifacts are retained for 30 days; downloading requires signing in to GitHub and having access to the repository.
+Open [Actions](https://github.com/sadd11/PasswordAlarm/actions), select a successful **Build Android APK** run, and download the **PasswordAlarm-release** artifact at the bottom of the page. Extract the ZIP to get `app-release.apk`. Lint reports are available in the separate **lint-reports** artifact. Artifacts are retained for 30 days; downloading requires signing in to GitHub and having access to the repository.
+
+If you previously installed a debug APK, uninstall it before installing the release APK because their signing keys differ. Uninstalling removes the app's settings; revoke device administrator access first if necessary.
 
 ## Features
 
@@ -43,28 +45,39 @@ Install the JDK and Android SDK, then set the SDK location in `local.properties`
 sdk.dir=E:/AndroidSDK
 ```
 
+For a signed release, set these environment variables before building:
+
+| Variable | Value |
+| --- | --- |
+| `ANDROID_KEYSTORE_PATH` | Absolute path to your release keystore |
+| `ANDROID_KEYSTORE_PASSWORD` | Keystore password |
+| `ANDROID_KEY_ALIAS` | Signing key alias |
+| `ANDROID_KEY_PASSWORD` | Signing key password |
+
+GitHub Actions restores the keystore from the `ANDROID_KEYSTORE_BASE64` repository secret and uses the other three values from secrets with the same names. Keep the signing key and passwords backed up securely: future app updates must use the same key. The local backup is in the ignored `artifacts/signing/` directory, with credentials in `credentials.json`; these files are not included in the repository or APK artifacts.
+
 Windows PowerShell:
 
 ```powershell
 $env:JAVA_HOME = 'C:\Program Files\Java\jdk-17'
-.\gradlew.bat assembleDebug lintDebug --console=plain
+.\gradlew.bat assembleRelease lintRelease --console=plain
 ```
 
 Linux/macOS:
 
 ```sh
 chmod +x gradlew
-./gradlew assembleDebug lintDebug --console=plain
+./gradlew assembleRelease lintRelease --console=plain
 ```
 
 If the project path contains Cyrillic characters, pass `-Pandroid.overridePathCheck=true`. This disables the AGP path check; if tools still fail, move the project to a directory with an ASCII path.
 
-Output: `app/build/outputs/apk/debug/app-debug.apk`. This is a debug APK signed with an automatically generated debug key, intended for local installation. Publishing requires a separate release signing key. Lint report: `app/build/reports/lint-results-debug.html`.
+Signed output: `app/build/outputs/apk/release/app-release.apk`. This release APK has debugging disabled and is signed with the configured release key. Without `ANDROID_KEYSTORE_PATH`, local builds produce `app-release-unsigned.apk`, which must be signed before installation. Lint report: `app/build/reports/lint-results-release.html`.
 
 Install on a connected device using ADB:
 
 ```sh
-adb install -r app/build/outputs/apk/debug/app-debug.apk
+adb install -r app/build/outputs/apk/release/app-release.apk
 ```
 
 The original archive's Termux instructions are preserved in English in [BUILD_TERMUX.md](BUILD_TERMUX.md). That build method has not been verified separately.
