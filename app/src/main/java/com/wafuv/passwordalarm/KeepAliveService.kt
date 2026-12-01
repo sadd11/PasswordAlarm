@@ -15,11 +15,11 @@ import androidx.core.content.ContextCompat
 
 class KeepAliveService : Service() {
 
-    override fun onCreate() {
-        super.onCreate()
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        val localized = ContextCompat.getContextForLanguage(this)
         val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         nm.createNotificationChannel(
-            NotificationChannel(CHANNEL, "Protection enabled", NotificationManager.IMPORTANCE_LOW)
+            NotificationChannel(CHANNEL, localized.getString(R.string.notification_channel), NotificationManager.IMPORTANCE_LOW)
         )
         val open = PendingIntent.getActivity(
             this, 0, Intent(this, MainActivity::class.java),
@@ -27,15 +27,14 @@ class KeepAliveService : Service() {
         )
         val n: Notification = NotificationCompat.Builder(this, CHANNEL)
             .setSmallIcon(android.R.drawable.ic_lock_idle_lock)
-            .setContentTitle("Password Alarm is running")
-            .setContentText("Monitoring failed password attempts")
+            .setContentTitle(localized.getString(R.string.notification_title))
+            .setContentText(localized.getString(R.string.notification_text))
             .setOngoing(true)
             .setContentIntent(open)
             .build()
         ServiceCompat.startForeground(this, 1, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
+        return START_STICKY
     }
-
-    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int) = START_STICKY
 
     override fun onBind(intent: Intent?): IBinder? = null
 

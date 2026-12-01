@@ -15,9 +15,12 @@ import android.provider.Settings
 import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.content.ContextCompat
+import androidx.core.os.LocaleListCompat
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.color.DynamicColors
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.materialswitch.MaterialSwitch
 
 class MainActivity : AppCompatActivity() {
@@ -62,6 +65,9 @@ class MainActivity : AppCompatActivity() {
         tvBattery = findViewById(R.id.tvBattery)
         tvAutostart = findViewById(R.id.tvAutostart)
         tvNotif = findViewById(R.id.tvNotif)
+        findViewById<MaterialButton>(R.id.btnSettings).setOnClickListener {
+            showLanguageSettings()
+        }
 
         findViewById<MaterialButton>(R.id.btnPick).setOnClickListener { pickAudio.launch(arrayOf("audio/*")) }
         findViewById<MaterialButton>(R.id.btnDefault).setOnClickListener {
@@ -78,6 +84,19 @@ class MainActivity : AppCompatActivity() {
         }
 
         refresh()
+    }
+
+    private fun showLanguageSettings() {
+        val languageTags = listOf("en", "ru")
+        val current = resources.configuration.locales[0].language
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.language)
+            .setSingleChoiceItems(R.array.app_languages, languageTags.indexOf(current)) { dialog, index ->
+                dialog.dismiss()
+                AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(languageTags[index]))
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
     }
 
     override fun onResume() {
@@ -145,7 +164,7 @@ class MainActivity : AppCompatActivity() {
                         .putExtra(DevicePolicyManager.EXTRA_DEVICE_ADMIN, admin)
                         .putExtra(
                             DevicePolicyManager.EXTRA_ADD_EXPLANATION,
-                            "Required to receive failed password attempt events."
+                            getString(R.string.device_admin_explanation)
                         )
                     adminLauncher.launch(i)
                 }
@@ -156,15 +175,15 @@ class MainActivity : AppCompatActivity() {
         }
         if (enabled) KeepAliveService.start(this) else KeepAliveService.stop(this)
 
-        tvAdmin.text = if (active) "Device administrator access granted" else "Enable protection and grant device administrator access"
-
-        tvBattery.text = if (batteryOk()) "Ready: battery optimization is disabled" else "Not set up"
-        tvNotif.text = if (notifOk()) "Ready" else "Not set up (required for the ongoing notification)"
-        tvAutostart.text = if (flags().getBoolean("autostart_opened", false))
-            "Settings opened. Make sure autostart is enabled" else "Not set up"
+        tvAdmin.setText(if (active) R.string.device_admin_granted else R.string.device_admin_needed)
+        tvBattery.setText(if (batteryOk()) R.string.battery_ready else R.string.not_set_up)
+        tvNotif.setText(if (notifOk()) R.string.ready else R.string.notifications_needed)
+        val autostartOpened = flags().getBoolean("autostart_opened", false)
+        tvAutostart.setText(if (autostartOpened) R.string.autostart_opened else R.string.not_set_up)
 
         val custom = AlarmPlayer.customUri(this)
-        tvSound.text = if (custom == null) "Built-in siren" else "Custom file: " + displayName(Uri.parse(custom))
+        tvSound.text = if (custom == null) getString(R.string.built_in_siren)
+        else getString(R.string.custom_audio, displayName(Uri.parse(custom)))
     }
 
     private fun displayName(uri: Uri): String = try {

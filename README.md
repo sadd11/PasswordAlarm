@@ -1,6 +1,6 @@
 # PasswordAlarm
 
-An Android app that sounds an alarm after an incorrect lock screen password attempt. Built with Kotlin and Material 3, with an English interface. The author credited in the original app is **wafuv**.
+An Android app that sounds an alarm after an incorrect lock screen password attempt. Built with Kotlin and Material 3. To switch between English and Russian, open **Settings** at the top of the app. The author credited in the original app is **wafuv**.
 
 ## Download an APK from GitHub Actions
 

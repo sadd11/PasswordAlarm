@@ -12,12 +12,19 @@
         android:orientation="vertical"
         android:padding="20dp">
 
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSettings"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:text="@string/settings" />
+
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="32dp"
             android:layout_marginBottom="20dp"
-            android:text="Wrong password alarm"
+            android:text="@string/screen_title"
             android:textAppearance="?attr/textAppearanceHeadlineLarge"
             android:textColor="?attr/colorOnSurface" />
 
@@ -38,7 +45,7 @@
                     android:id="@+id/switchEnabled"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Enable protection"
+                    android:text="@string/enable_protection"
                     android:textAppearance="?attr/textAppearanceTitleLarge"
                     android:textColor="?attr/colorOnPrimaryContainer" />
 
@@ -69,7 +76,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Sound"
+                    android:text="@string/sound"
                     android:textAppearance="?attr/textAppearanceTitleMedium"
                     android:textColor="?attr/colorOnSurface" />
 
@@ -86,7 +93,7 @@
                     android:id="@+id/btnPick"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Choose an audio file" />
+                    android:text="@string/choose_audio" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnDefault"
@@ -94,7 +101,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:text="Use built-in siren" />
+                    android:text="@string/use_siren" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -116,7 +123,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Keep the app running"
+                    android:text="@string/keep_running"
                     android:textAppearance="?attr/textAppearanceTitleMedium"
                     android:textColor="?attr/colorOnSecondaryContainer" />
 
@@ -124,7 +131,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:text="1. Unrestricted battery usage"
+                    android:text="@string/battery_usage"
                     android:textAppearance="?attr/textAppearanceTitleSmall"
                     android:textColor="?attr/colorOnSurface" />
 
@@ -137,18 +144,18 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnBattery"
-                    style="@style/Widget.Material3.Button.TonalButton"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="Disable battery optimization" />
+                    android:text="@string/disable_battery_optimization" />
 
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:text="2. Autostart"
+                    android:text="@string/autostart"
                     android:textAppearance="?attr/textAppearanceTitleSmall"
                     android:textColor="?attr/colorOnSurface" />
 
@@ -161,18 +168,18 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnAutostart"
-                    style="@style/Widget.Material3.Button.TonalButton"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="Open autostart settings" />
+                    android:text="@string/open_autostart" />
 
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:text="3. Notifications"
+                    android:text="@string/notifications"
                     android:textAppearance="?attr/textAppearanceTitleSmall"
                     android:textColor="?attr/colorOnSurface" />
 
@@ -185,11 +192,11 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnNotif"
-                    style="@style/Widget.Material3.Button.TonalButton"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="Allow notifications" />
+                    android:text="@string/allow_notifications" />
 
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
@@ -207,7 +214,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="6dp"
                 android:layout_weight="1"
-                android:text="Test" />
+                android:text="@string/test_alarm" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnStop"
@@ -216,7 +223,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="6dp"
                 android:layout_weight="1"
-                android:text="Stop" />
+                android:text="@string/stop_alarm" />
         </LinearLayout>
 
         <Space
@@ -229,7 +236,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
             android:gravity="center"
-            android:text="made by wafuv"
+            android:text="@string/credit"
             android:textAppearance="?attr/textAppearanceLabelMedium"
             android:textColor="?attr/colorOutline" />
     </LinearLayout>
