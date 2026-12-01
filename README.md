@@ -1,4 +1,4 @@
-# PasswordAlarm
+# Wrong Pass Alarm
 
 An Android app that sounds an alarm after an incorrect lock screen password attempt. Built with Kotlin and Material 3. To switch between English and Russian, open **Settings** at the top of the app.
 

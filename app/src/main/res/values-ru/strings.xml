@@ -1,6 +1,5 @@
 <resources>
-  <string name="app_name">Сигнал на пароль</string>
-  <string name="screen_title">Сигнал на неверный пароль</string>
+  <string name="app_name">Wrong Pass Alarm</string>
   <string name="enable_protection">Включить защиту</string>
   <string name="sound">Звук</string>
   <string name="choose_audio">Выбрать аудиофайл</string>
@@ -29,6 +28,6 @@
   <string name="built_in_siren">Встроенная сирена</string>
   <string name="custom_audio">Свой файл: %1$s</string>
   <string name="notification_channel">Защита включена</string>
-  <string name="notification_title">Сигнал на пароль работает</string>
+  <string name="notification_title">%1$s работает</string>
   <string name="notification_text">Отслеживание неверного ввода пароля</string>
 </resources>

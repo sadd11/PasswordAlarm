@@ -1,6 +1,5 @@
 <resources>
-  <string name="app_name">Password Alarm</string>
-  <string name="screen_title">Wrong password alarm</string>
+  <string name="app_name">Wrong Pass Alarm</string>
   <string name="enable_protection">Enable protection</string>
   <string name="sound">Sound</string>
   <string name="choose_audio">Choose an audio file</string>
@@ -29,7 +28,7 @@
   <string name="built_in_siren">Built-in siren</string>
   <string name="custom_audio">Custom file: %1$s</string>
   <string name="notification_channel">Protection enabled</string>
-  <string name="notification_title">Password Alarm is running</string>
+  <string name="notification_title">%1$s is running</string>
   <string name="notification_text">Monitoring failed password attempts</string>
   <string-array name="app_languages" translatable="false">
     <item>English</item>

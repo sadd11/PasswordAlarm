@@ -27,7 +27,7 @@ class KeepAliveService : Service() {
         )
         val n: Notification = NotificationCompat.Builder(this, CHANNEL)
             .setSmallIcon(android.R.drawable.ic_lock_idle_lock)
-            .setContentTitle(localized.getString(R.string.notification_title))
+            .setContentTitle(localized.getString(R.string.notification_title, localized.getString(R.string.app_name)))
             .setContentText(localized.getString(R.string.notification_text))
             .setOngoing(true)
             .setContentIntent(open)

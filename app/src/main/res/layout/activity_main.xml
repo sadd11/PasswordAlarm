@@ -24,7 +24,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="20dp"
-            android:text="@string/screen_title"
+            android:text="@string/app_name"
             android:textAppearance="?attr/textAppearanceHeadlineLarge"
             android:textColor="?attr/colorOnSurface" />
 
