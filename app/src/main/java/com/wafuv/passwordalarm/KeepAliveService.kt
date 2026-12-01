@@ -19,7 +19,7 @@ class KeepAliveService : Service() {
         super.onCreate()
         val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         nm.createNotificationChannel(
-            NotificationChannel(CHANNEL, "Защита включена", NotificationManager.IMPORTANCE_LOW)
+            NotificationChannel(CHANNEL, "Protection enabled", NotificationManager.IMPORTANCE_LOW)
         )
         val open = PendingIntent.getActivity(
             this, 0, Intent(this, MainActivity::class.java),
@@ -27,8 +27,8 @@ class KeepAliveService : Service() {
         )
         val n: Notification = NotificationCompat.Builder(this, CHANNEL)
             .setSmallIcon(android.R.drawable.ic_lock_idle_lock)
-            .setContentTitle("Сигнал на пароль работает")
-            .setContentText("Слежу за неверным вводом пароля")
+            .setContentTitle("Password Alarm is running")
+            .setContentText("Monitoring failed password attempts")
             .setOngoing(true)
             .setContentIntent(open)
             .build()

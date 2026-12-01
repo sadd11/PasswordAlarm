@@ -24,7 +24,7 @@
             android:foregroundServiceType="specialUse">
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="Мониторинг неверного ввода пароля" />
+                android:value="Monitoring failed password attempts" />
         </service>
 
         <receiver android:name=".BootReceiver" android:exported="true">

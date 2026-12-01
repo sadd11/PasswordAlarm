@@ -120,7 +120,7 @@ class MainActivity : AppCompatActivity() {
             } catch (_: Exception) {}
         }
         if (!opened) {
-            // Запасной путь: страница приложения, там есть пункт «Автозапуск»
+            // Fallback: open the app settings page to look for an autostart option.
             startActivity(
                 Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName"))
             )
@@ -145,7 +145,7 @@ class MainActivity : AppCompatActivity() {
                         .putExtra(DevicePolicyManager.EXTRA_DEVICE_ADMIN, admin)
                         .putExtra(
                             DevicePolicyManager.EXTRA_ADD_EXPLANATION,
-                            "Нужно, чтобы приложение узнавало о неверно введённом пароле."
+                            "Required to receive failed password attempt events."
                         )
                     adminLauncher.launch(i)
                 }
@@ -156,15 +156,15 @@ class MainActivity : AppCompatActivity() {
         }
         if (enabled) KeepAliveService.start(this) else KeepAliveService.stop(this)
 
-        tvAdmin.text = if (active) "Права администратора выданы" else "Включи переключатель и разреши права администратора"
+        tvAdmin.text = if (active) "Device administrator access granted" else "Enable protection and grant device administrator access"
 
-        tvBattery.text = if (batteryOk()) "Готово: экономия батареи отключена" else "Не сделано"
-        tvNotif.text = if (notifOk()) "Готово" else "Не сделано (нужно для постоянного уведомления)"
+        tvBattery.text = if (batteryOk()) "Ready: battery optimization is disabled" else "Not set up"
+        tvNotif.text = if (notifOk()) "Ready" else "Not set up (required for the ongoing notification)"
         tvAutostart.text = if (flags().getBoolean("autostart_opened", false))
-            "Настройки открывались. Убедись, что автозапуск включён" else "Не сделано"
+            "Settings opened. Make sure autostart is enabled" else "Not set up"
 
         val custom = AlarmPlayer.customUri(this)
-        tvSound.text = if (custom == null) "Встроенная сирена" else "Свой файл: " + displayName(Uri.parse(custom))
+        tvSound.text = if (custom == null) "Built-in siren" else "Custom file: " + displayName(Uri.parse(custom))
     }
 
     private fun displayName(uri: Uri): String = try {

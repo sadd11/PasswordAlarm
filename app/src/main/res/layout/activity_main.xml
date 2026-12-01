@@ -17,7 +17,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="32dp"
             android:layout_marginBottom="20dp"
-            android:text="Сигнал на неверный пароль"
+            android:text="Wrong password alarm"
             android:textAppearance="?attr/textAppearanceHeadlineLarge"
             android:textColor="?attr/colorOnSurface" />
 
@@ -38,7 +38,7 @@
                     android:id="@+id/switchEnabled"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Защита включена"
+                    android:text="Enable protection"
                     android:textAppearance="?attr/textAppearanceTitleLarge"
                     android:textColor="?attr/colorOnPrimaryContainer" />
 
@@ -69,7 +69,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Звук"
+                    android:text="Sound"
                     android:textAppearance="?attr/textAppearanceTitleMedium"
                     android:textColor="?attr/colorOnSurface" />
 
@@ -86,7 +86,7 @@
                     android:id="@+id/btnPick"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Выбрать свой файл" />
+                    android:text="Choose an audio file" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnDefault"
@@ -94,7 +94,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:text="Вернуть встроенную сирену" />
+                    android:text="Use built-in siren" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -116,7 +116,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Чтобы телефон не убивал приложение"
+                    android:text="Keep the app running"
                     android:textAppearance="?attr/textAppearanceTitleMedium"
                     android:textColor="?attr/colorOnSecondaryContainer" />
 
@@ -124,7 +124,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:text="1. Без ограничений батареи"
+                    android:text="1. Unrestricted battery usage"
                     android:textAppearance="?attr/textAppearanceTitleSmall"
                     android:textColor="?attr/colorOnSurface" />
 
@@ -141,14 +141,14 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="Отключить экономию батареи" />
+                    android:text="Disable battery optimization" />
 
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:text="2. Автозапуск"
+                    android:text="2. Autostart"
                     android:textAppearance="?attr/textAppearanceTitleSmall"
                     android:textColor="?attr/colorOnSurface" />
 
@@ -165,14 +165,14 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="Открыть настройки автозапуска" />
+                    android:text="Open autostart settings" />
 
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:text="3. Уведомления"
+                    android:text="3. Notifications"
                     android:textAppearance="?attr/textAppearanceTitleSmall"
                     android:textColor="?attr/colorOnSurface" />
 
@@ -189,7 +189,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="Разрешить уведомления" />
+                    android:text="Allow notifications" />
 
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
@@ -207,7 +207,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="6dp"
                 android:layout_weight="1"
-                android:text="Тест" />
+                android:text="Test" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnStop"
@@ -216,7 +216,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="6dp"
                 android:layout_weight="1"
-                android:text="Стоп" />
+                android:text="Stop" />
         </LinearLayout>
 
         <Space
