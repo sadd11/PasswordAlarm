@@ -13,8 +13,8 @@ If you previously installed a debug APK, uninstall it before installing the rele
 ## Features
 
 - A built-in siren or a custom audio file selected through the system document picker.
-- A 15-second alarm at maximum alarm volume, with the previous volume restored when playback stops.
-- Playback stops after a successful password attempt, when the timer expires, or when you tap **Stop**.
+- The alarm plays the selected sound once at maximum alarm volume and restores the previous volume when playback ends.
+- A successful password attempt or tapping **Stop** ends playback early.
 - A **Test** button that works independently of the protection switch.
 - A foreground service with an ongoing notification and an attempt to restart after reboot when protection is enabled.
 - Shortcuts to battery, notification, and autostart settings.
@@ -27,7 +27,7 @@ Requires Android 8.0 (API 26) or later. Application ID: `com.wafuv.passwordalarm
 2. Tap **Grant administrator access** under **Device administrator** and approve the system request. Then turn on **Enable protection**. You can also turn on protection first to open the permission request. The app uses the `watch-login` policy to receive failed and successful unlock events.
 3. On Android 13 or later, grant notification permission using the corresponding button.
 4. If needed, disable battery restrictions and allow autostart in your device manufacturer's settings.
-5. Choose an audio file or keep the built-in siren. **Test** plays a loud alarm for 15 seconds; **Stop** stops it.
+5. Choose an audio file or keep the built-in siren. **Test** plays the sound once. Tap **Stop** to end it early.
 
 Before uninstalling, revoke device administrator access in your system security settings. Turning off protection in the app does not revoke this access.
 
@@ -86,7 +86,7 @@ The original archive's Termux instructions are preserved in English in [BUILD_TE
 
 - `MainActivity.kt`: settings and user interface.
 - `AdminReceiver.kt`: failed and successful password events.
-- `AlarmPlayer.kt`: audio playback, timer, and volume restoration.
+- `AlarmPlayer.kt`: audio playback and volume restoration.
 - `KeepAliveService.kt`: foreground service and notification.
 - `BootReceiver.kt`: service startup after system events.
 - `app/src/main/res/raw/siren.wav`: built-in siren.
