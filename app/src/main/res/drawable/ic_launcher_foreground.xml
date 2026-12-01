@@ -1,0 +1,30 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- A soft four-lobed container frames the lock inside the adaptive icon safe area. -->
+    <path
+        android:fillColor="#E1D2FF"
+        android:pathData="M54,28 C60,28 63,33 68,34 C74,35 77,39 76,45 C75,50 81,54 80,60 C79,66 74,68 70,72 C66,76 63,80 57,80 C51,80 48,76 43,76 C37,77 32,74 32,68 C32,62 27,59 28,53 C28,47 33,44 34,39 C35,33 40,31 45,32 C49,32 50,28 54,28 Z" />
+
+    <path
+        android:pathData="M43,53 V48 C43,43.6 46.6,40 51,40 C55.4,40 59,43.6 59,48 V53"
+        android:strokeColor="#30244F"
+        android:strokeLineCap="round"
+        android:strokeWidth="4" />
+    <path
+        android:fillColor="#30244F"
+        android:pathData="M43,51 H59 C62.3,51 65,53.7 65,57 V64 C65,67.3 62.3,70 59,70 H43 C39.7,70 37,67.3 37,64 V57 C37,53.7 39.7,51 43,51 Z" />
+    <path
+        android:pathData="M51,59 V63"
+        android:strokeColor="#E1D2FF"
+        android:strokeLineCap="round"
+        android:strokeWidth="3" />
+    <path
+        android:pathData="M64,34 L65,39 M72,38 L69,43 M76,46 L72,47"
+        android:strokeColor="#8C294F"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.8" />
+</vector>
