@@ -32,6 +32,8 @@ class MainActivity : AppCompatActivity() {
     private lateinit var tvBattery: TextView
     private lateinit var tvAutostart: TextView
     private lateinit var tvNotif: TextView
+    private lateinit var tvAdminPermission: TextView
+    private lateinit var btnAdminPermission: MaterialButton
 
     private val pickAudio = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) {
@@ -49,6 +51,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     private val notifLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) { refresh() }
+    private val adminPermissionLauncher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { refresh() }
 
     private fun flags() = getSharedPreferences("alarm", Context.MODE_PRIVATE)
 
@@ -65,6 +69,11 @@ class MainActivity : AppCompatActivity() {
         tvBattery = findViewById(R.id.tvBattery)
         tvAutostart = findViewById(R.id.tvAutostart)
         tvNotif = findViewById(R.id.tvNotif)
+        tvAdminPermission = findViewById(R.id.tvAdminPermission)
+        btnAdminPermission = findViewById(R.id.btnAdminPermission)
+        btnAdminPermission.setOnClickListener {
+            adminPermissionLauncher.launch(deviceAdminIntent())
+        }
         findViewById<MaterialButton>(R.id.btnSettings).setOnClickListener {
             showLanguageSettings()
         }
@@ -160,13 +169,7 @@ class MainActivity : AppCompatActivity() {
                     AlarmPlayer.setEnabled(this, true)
                     KeepAliveService.start(this)
                 } else {
-                    val i = Intent(DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN)
-                        .putExtra(DevicePolicyManager.EXTRA_DEVICE_ADMIN, admin)
-                        .putExtra(
-                            DevicePolicyManager.EXTRA_ADD_EXPLANATION,
-                            getString(R.string.device_admin_explanation)
-                        )
-                    adminLauncher.launch(i)
+                    adminLauncher.launch(deviceAdminIntent())
                 }
             } else {
                 AlarmPlayer.setEnabled(this, false)
@@ -176,6 +179,8 @@ class MainActivity : AppCompatActivity() {
         if (enabled) KeepAliveService.start(this) else KeepAliveService.stop(this)
 
         tvAdmin.setText(if (active) R.string.device_admin_granted else R.string.device_admin_needed)
+        tvAdminPermission.setText(if (active) R.string.device_admin_granted else R.string.not_set_up)
+        btnAdminPermission.isEnabled = !active
         tvBattery.setText(if (batteryOk()) R.string.battery_ready else R.string.not_set_up)
         tvNotif.setText(if (notifOk()) R.string.ready else R.string.notifications_needed)
         val autostartOpened = flags().getBoolean("autostart_opened", false)
@@ -185,6 +190,10 @@ class MainActivity : AppCompatActivity() {
         tvSound.text = if (custom == null) getString(R.string.built_in_siren)
         else getString(R.string.custom_audio, displayName(Uri.parse(custom)))
     }
+
+    private fun deviceAdminIntent() = Intent(DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN)
+        .putExtra(DevicePolicyManager.EXTRA_DEVICE_ADMIN, admin)
+        .putExtra(DevicePolicyManager.EXTRA_ADD_EXPLANATION, getString(R.string.device_admin_explanation))
 
     private fun displayName(uri: Uri): String = try {
         contentResolver.query(uri, null, null, null, null)?.use {

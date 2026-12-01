@@ -24,7 +24,7 @@ If you previously installed a debug APK, uninstall it before installing the rele
 Requires Android 8.0 (API 26) or later. Application ID: `com.wafuv.passwordalarm`.
 
 1. Install the built APK and open the app.
-2. Turn on **Enable protection** and approve the system request for device administrator access. The app uses the `watch-login` policy to receive failed and successful unlock events.
+2. Tap **Grant administrator access** under **Device administrator** and approve the system request. Then turn on **Enable protection**. You can also turn on protection first to open the permission request. The app uses the `watch-login` policy to receive failed and successful unlock events.
 3. On Android 13 or later, grant notification permission using the corresponding button.
 4. If needed, disable battery restrictions and allow autostart in your device manufacturer's settings.
 5. Choose an audio file or keep the built-in siren. **Test** plays a loud alarm for 15 seconds; **Stop** stops it.
