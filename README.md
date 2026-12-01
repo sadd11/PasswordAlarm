@@ -1,6 +1,6 @@
 # PasswordAlarm
 
-An Android app that sounds an alarm after an incorrect lock screen password attempt. Created by **wafuv** with Kotlin and Material 3. To switch between English and Russian, open **Settings** at the top of the app.
+An Android app that sounds an alarm after an incorrect lock screen password attempt. Built with Kotlin and Material 3. To switch between English and Russian, open **Settings** at the top of the app.
 
 ## Download the app
 
@@ -25,7 +25,7 @@ If you previously installed a debug APK, uninstall it before installing the rele
 
 ## Installation and setup
 
-Requires Android 8.0 (API 26) or later. Application ID: `com.wafuv.passwordalarm`.
+Requires Android 8.0 (API 26) or later.
 
 1. Install the built APK and open the app.
 2. Tap **Grant administrator access** under **Device administrator** and approve the system request. Then turn on **Enable protection**. You can also turn on protection first to open the permission request. The app uses the `watch-login` policy to receive failed and successful unlock events.
@@ -95,4 +95,4 @@ For Termux, see [BUILD_TERMUX.md](BUILD_TERMUX.md). This build method has not be
 - `BootReceiver.kt`: service startup after system events.
 - `app/src/main/res/raw/siren.wav`: built-in siren.
 
-All Kotlin files are in `app/src/main/java/com/wafuv/passwordalarm/`.
+All Kotlin files are under `app/src/main/java/`.

@@ -16,7 +16,6 @@
     <string name="grant_device_admin">Выдать права администратора</string>
   <string name="test_alarm">Тест</string>
   <string name="stop_alarm">Стоп</string>
-  <string name="credit">Автор: wafuv</string>
   <string name="settings">Настройки</string>
   <string name="language">Язык приложения</string>
   <string name="device_admin_explanation">Нужно, чтобы получать события неверного ввода пароля.</string>

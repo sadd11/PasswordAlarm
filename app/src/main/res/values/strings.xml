@@ -16,7 +16,6 @@
     <string name="grant_device_admin">Grant administrator access</string>
   <string name="test_alarm">Test</string>
   <string name="stop_alarm">Stop</string>
-  <string name="credit">made by wafuv</string>
   <string name="settings">Settings</string>
   <string name="language">App language</string>
   <string name="device_admin_explanation">Required to receive failed password attempt events.</string>
