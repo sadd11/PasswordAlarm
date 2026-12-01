@@ -5,15 +5,20 @@ import android.media.AudioAttributes
 import android.media.AudioManager
 import android.media.MediaPlayer
 import android.net.Uri
+import android.os.Handler
+import android.os.Looper
 
 object AlarmPlayer {
     private const val PREFS = "alarm"
     private const val KEY_ENABLED = "enabled"
     private const val KEY_URI = "uri"
+    private const val SIREN_DURATION_MS = 15_000L
 
     private var player: MediaPlayer? = null
     private var audio: AudioManager? = null
     private var prevVolume = -1
+    private val handler = Handler(Looper.getMainLooper())
+    private var sirenTimeout: Runnable? = null
 
     private fun prefs(c: Context) = c.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
@@ -57,12 +62,14 @@ object AlarmPlayer {
             }
         }
 
-        val custom = customUri(app)
-        val mp = custom?.let { build(it) } ?: build(null)
+        val customPlayer = customUri(app)?.let { build(it) }
+        val mp = customPlayer ?: build(null)
         if (mp == null) {
             restoreVolume()
             return
         }
+        val usesBuiltInSiren = customPlayer == null
+        mp.isLooping = usesBuiltInSiren
         mp.setOnCompletionListener { finishPlayback(it) }
         mp.setOnErrorListener { failedPlayer, _, _ ->
             finishPlayback(failedPlayer)
@@ -71,6 +78,11 @@ object AlarmPlayer {
         player = mp
         try {
             mp.start()
+            if (usesBuiltInSiren) {
+                val timeout = Runnable { finishPlayback(mp) }
+                sirenTimeout = timeout
+                handler.postDelayed(timeout, SIREN_DURATION_MS)
+            }
         } catch (_: IllegalStateException) {
             stop()
         }
@@ -83,6 +95,8 @@ object AlarmPlayer {
 
     @Synchronized
     fun stop() {
+        sirenTimeout?.let { handler.removeCallbacks(it) }
+        sirenTimeout = null
         val activePlayer = player
         player = null
         activePlayer?.release()
