@@ -2,7 +2,11 @@
 
 An Android app that sounds an alarm after an incorrect lock screen password attempt. Built with Kotlin and Material 3. To switch between English and Russian, open **Settings** at the top of the app. The author credited in the original app is **wafuv**.
 
-## Download an APK from GitHub Actions
+## Download the app
+
+Download the signed APK from the [latest GitHub release](https://github.com/sadd11/PasswordAlarm/releases/latest).
+
+## GitHub Actions builds
 
 The build runs on GitHub on pushes to `main` and manually through **Actions > Build Android APK > Run workflow**. The workflow builds a signed release APK, runs Android Lint, verifies the APK signature, and checks that debugging is disabled.
 
