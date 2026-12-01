@@ -1,6 +1,6 @@
 # PasswordAlarm
 
-An Android app that sounds an alarm after an incorrect lock screen password attempt. Built with Kotlin and Material 3. To switch between English and Russian, open **Settings** at the top of the app. The author credited in the original app is **wafuv**.
+An Android app that sounds an alarm after an incorrect lock screen password attempt. Created by **wafuv** with Kotlin and Material 3. To switch between English and Russian, open **Settings** at the top of the app.
 
 ## Download the app
 
@@ -84,7 +84,7 @@ Install on a connected device using ADB:
 adb install -r app/build/outputs/apk/release/app-release.apk
 ```
 
-The original archive's Termux instructions are preserved in English in [BUILD_TERMUX.md](BUILD_TERMUX.md). That build method has not been verified separately.
+For Termux, see [BUILD_TERMUX.md](BUILD_TERMUX.md). This build method has not been verified separately.
 
 ## Project structure
 

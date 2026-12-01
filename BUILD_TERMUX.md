@@ -1,6 +1,6 @@
 # Building in Termux
 
-These instructions were included in the original archive. This build method has not been verified separately.
+This build method has not been verified separately.
 
 1. Install the packages:
 
