@@ -11,6 +11,6 @@ class AdminReceiver : DeviceAdminReceiver() {
     }
 
     override fun onPasswordSucceeded(context: Context, intent: Intent, user: UserHandle) {
-        AlarmPlayer.stop()
+        AlarmPlayer.stop(context)
     }
 }

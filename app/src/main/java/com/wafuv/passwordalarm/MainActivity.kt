@@ -84,7 +84,7 @@ class MainActivity : AppCompatActivity() {
             refresh()
         }
         findViewById<MaterialButton>(R.id.btnTest).setOnClickListener { AlarmPlayer.start(this, force = true) }
-        findViewById<MaterialButton>(R.id.btnStop).setOnClickListener { AlarmPlayer.stop() }
+        findViewById<MaterialButton>(R.id.btnStop).setOnClickListener { AlarmPlayer.stop(this) }
 
         findViewById<MaterialButton>(R.id.btnBattery).setOnClickListener { requestBatteryExemption() }
         findViewById<MaterialButton>(R.id.btnAutostart).setOnClickListener { openAutostartSettings() }

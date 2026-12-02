@@ -33,6 +33,7 @@ class KeepAliveService : Service() {
             .setContentIntent(open)
             .build()
         ServiceCompat.startForeground(this, 1, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
+        AlarmPlayer.warmUp(this)
         return START_STICKY
     }
 
